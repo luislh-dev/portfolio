@@ -19,24 +19,29 @@ export default function Contributors({ owner, repo }: Readonly<ContribuitorProps
 
     setLoading(true);
 
-    fetch(`/api/contributors?owner=${owner}&repo=${repo}`)
-      .then((res) => res.json())
+    const params = new URLSearchParams({ owner, repo });
+
+    fetch(`/api/contributors?${params}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`Respuesta ${res.status}`);
+        return res.json() as Promise<Contributor[]>;
+      })
       .then((data) => {
-        setContributors(data);
-        setLoading(false);
+        if (Array.isArray(data)) setContributors(data);
       })
       .catch((error) => {
         console.error('Error al obtener contribuidores', error);
-        setLoading(false);
-      });
+      })
+      .finally(() => setLoading(false));
   }, [owner, repo]);
 
   return (
     <div className="flex gap-4">
       {loading ? (
         // Skeleton loading state
-        Array.from({ length: 2 }).map(() => (
-          <Skeleton key={crypto.randomUUID()} shape="circle" w={48} h={48} isLoading={loading} />
+        Array.from({ length: 2 }, (_, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: lista estática de placeholders
+          <Skeleton key={index} shape="circle" w={48} h={48} isLoading={loading} />
         ))
       ) : contributors.length > 0 ? (
         contributors.map((contributor) => (

@@ -34,7 +34,8 @@ export type Contributor = {
 
 export type Company = {
   name: string;
-  logo: string;
+  /** Ruta del logo en /public. Si no hay, se muestra la inicial de la empresa. */
+  logo?: string;
   website?: string;
 };
 
