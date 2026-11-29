@@ -1,0 +1,12 @@
+# Normaliza los saltos de línea a LF en el repositorio y en la copia de trabajo
+* text=auto eol=lf
+
+# Archivos binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
