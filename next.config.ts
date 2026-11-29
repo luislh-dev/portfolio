@@ -1,8 +1,5 @@
 import type { NextConfig } from 'next';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
 
-/** @type {import('next').NextConfig} */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
@@ -22,9 +19,10 @@ const nextConfig: NextConfig = {
 
 const withMDX = require('@next/mdx')({
   options: {
-    remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug],
-    providerImportSource: '@mdx-js/react',
+    // Los plugins se pasan por nombre (string) para que las opciones sean serializables,
+    // requisito de Turbopack (empaquetador por defecto desde Next 16)
+    remarkPlugins: ['remark-gfm'],
+    rehypePlugins: ['rehype-slug'],
   },
 });
 
