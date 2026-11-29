@@ -21,6 +21,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getBaseUrl()),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   openGraph: {

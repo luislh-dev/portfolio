@@ -26,7 +26,6 @@ export const dataExperience: Experience[] = [
     role: 'Desarrollador Móvil',
     company: {
       name: 'Leoncio Prado de Zapallal',
-      logo: '/images/companies/grupoboticario.png',
     },
     startDate: '2024-09-19',
     endDate: '2024-12-31',

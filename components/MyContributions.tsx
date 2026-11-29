@@ -57,8 +57,9 @@ function Contributions({ contributions }: Readonly<ContributionsProps>) {
 function ContributionsSkeleton() {
   return (
     <>
-      {Array.from({ length: 3 }).map(() => (
-        <Items date="" isLoading={true} key={crypto.randomUUID()}>
+      {Array.from({ length: 3 }, (_, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: lista estática de placeholders
+        <Items date="" isLoading={true} key={index}>
           <Item>
             <div className="flex flex-col gap-2">
               <div className="flex flex-row gap-4">
@@ -94,7 +95,7 @@ function ContributionsStats({
         <div
           className={clsx(
             'rounded-xl border border-divider-light bg-white p-6',
-            'dark:border-divider-dark dark:bg-[#161e31] dark:shsfadow-2xl'
+            'dark:border-divider-dark dark:bg-[#161e31] dark:shadow-2xl'
           )}
         >
           <div className="mb-4 pb-3 border-b border-divider-light dark:border-divider-dark">
@@ -144,15 +145,17 @@ export default function MyContributions() {
     setLoading(true);
 
     fetch('/api/my-contributions')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`Respuesta ${res.status}`);
+        return res.json() as Promise<MyContributionResponse>;
+      })
       .then((data) => {
-        setContributions(data);
-        setLoading(false);
+        if (Array.isArray(data?.contributions)) setContributions(data);
       })
       .catch((error) => {
         console.error('Error al obtener mis contribuciones', error);
-        setLoading(false);
-      });
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   return (

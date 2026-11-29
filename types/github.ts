@@ -163,7 +163,6 @@ export interface GitHubPullRequest {
   created_at: string;
   updated_at: string;
   closed_at: string | null;
-  merged_at: string | null;
   user: GitHubUser;
   repository_url: string;
   pull_request: {
@@ -171,6 +170,8 @@ export interface GitHubPullRequest {
     html_url: string;
     diff_url: string;
     patch_url: string;
+    // En la API de búsqueda, la fecha de merge viene aquí y no en el nivel superior
+    merged_at: string | null;
   };
 }
 

@@ -1,6 +1,21 @@
 import { IMPORTANT_REPOS } from '@/data/ImportantRepos';
+import { githubFetch } from '@/lib/github';
 import type { MyContribution, MyContributionResponse } from '@/types/contributions';
-import type { GitHubSearchIssuesResponse } from '@/types/github';
+import type { GitHubRepository, GitHubSearchIssuesResponse } from '@/types/github';
+
+const ONE_HOUR = 60 * 60;
+
+const EMPTY_RESPONSE: MyContributionResponse = {
+  total: 0,
+  uniqueRepository: 0,
+  contributions: [],
+};
+
+/** Extrae "owner/repo" de una repository_url como https://api.github.com/repos/owner/repo */
+function getFullName(repositoryUrl: string): string {
+  const [ownerName, repoName] = repositoryUrl.split('/').slice(-2);
+  return `${ownerName}/${repoName}`;
+}
 
 export async function GET(): Promise<Response> {
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
@@ -11,90 +26,81 @@ export async function GET(): Promise<Response> {
   }
 
   if (!IMPORTANT_REPOS.length) {
-    return Response.json([]);
+    return Response.json(EMPTY_RESPONSE);
   }
 
   try {
-    // Construir query para buscar PRs mergeados en múltiples repos
+    // Buscar PRs mergeados del usuario en los repos importantes
     const repoQuery = IMPORTANT_REPOS.map((repo) => `repo:${repo}`).join(' ');
     const searchQuery = `author:${GITHUB_USERNAME} is:pull-request is:merged ${repoQuery}`;
 
-    const response = await fetch(
-      `https://api.github.com/search/issues?q=${encodeURIComponent(searchQuery)}&sort=updated&order=desc&per_page=50`,
-      {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          Authorization: `Bearer ${GITHUB_TOKEN}`,
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-      }
+    const response = await githubFetch(
+      `/search/issues?q=${encodeURIComponent(searchQuery)}&sort=updated&order=desc&per_page=50`,
+      GITHUB_TOKEN,
+      ONE_HOUR
     );
 
     if (!response.ok) {
       console.warn(`Error en búsqueda de PRs: ${response.status}`);
-      return Response.json([]);
+      return Response.json(EMPTY_RESPONSE);
     }
 
     const data: GitHubSearchIssuesResponse = await response.json();
 
     if (!data.items?.length) {
-      return Response.json([]);
+      return Response.json(EMPTY_RESPONSE);
     }
 
-    // Obtener información detallada de cada repositorio
-    const contributions: MyContribution[] = await Promise.all(
-      data.items.map(async (pr) => {
-        // Extraer owner y repo name de la repository_url
-        const repoUrlParts = pr.repository_url.split('/');
-        const repoName = repoUrlParts[repoUrlParts.length - 1];
-        const ownerName = repoUrlParts[repoUrlParts.length - 2];
-
-        // Obtener información del repositorio
-        const repoResponse = await fetch(`https://api.github.com/repos/${ownerName}/${repoName}`, {
-          headers: {
-            Authorization: `Bearer ${GITHUB_TOKEN}`,
-            'X-GitHub-Api-Version': '2022-11-28',
-          },
-        });
-
-        let repoData = null;
-        if (repoResponse.ok) {
-          repoData = await repoResponse.json();
-        }
-
-        return {
-          id: pr.id.toString(),
-          repository: {
-            name: repoData?.name || repoName,
-            fullName: repoData?.full_name || `${ownerName}/${repoName}`,
-            url: repoData?.html_url || `https://github.com/${ownerName}/${repoName}`,
-            owner: {
-              login: repoData?.owner?.login || ownerName,
-              avatarUrl: repoData?.owner?.avatar_url || pr.user.avatar_url,
-              profileUrl: repoData?.owner?.html_url || `https://github.com/${ownerName}`,
-            },
-          },
-          lastContribution: pr.merged_at || pr.updated_at,
-          description: pr.title,
-          contributor: pr.user.login,
-          htmlUrl: pr.html_url,
-        };
+    // Pedir cada repositorio una sola vez, aunque tenga varios PRs
+    const uniqueFullNames = [...new Set(data.items.map((pr) => getFullName(pr.repository_url)))];
+    const repoEntries = await Promise.all(
+      uniqueFullNames.map(async (fullName) => {
+        const repoResponse = await githubFetch(`/repos/${fullName}`, GITHUB_TOKEN, ONE_HOUR);
+        const repoData: GitHubRepository | null = repoResponse.ok
+          ? await repoResponse.json()
+          : null;
+        return [fullName, repoData] as const;
       })
     );
+    const repos = new Map(repoEntries);
+
+    const contributions: MyContribution[] = data.items.map((pr) => {
+      const fullName = getFullName(pr.repository_url);
+      const [ownerName, repoName] = fullName.split('/');
+      const repoData = repos.get(fullName);
+
+      return {
+        id: pr.id.toString(),
+        repository: {
+          name: repoData?.name ?? repoName,
+          fullName: repoData?.full_name ?? fullName,
+          url: repoData?.html_url ?? `https://github.com/${fullName}`,
+          owner: {
+            login: repoData?.owner.login ?? ownerName,
+            avatarUrl: repoData?.owner.avatar_url ?? pr.user.avatar_url,
+            profileUrl: repoData?.owner.html_url ?? `https://github.com/${ownerName}`,
+          },
+        },
+        lastContribution: pr.pull_request.merged_at ?? pr.updated_at,
+        description: pr.title,
+        contributor: pr.user.login,
+        htmlUrl: pr.html_url,
+      };
+    });
 
     const responseData: MyContributionResponse = {
       total: contributions.length,
-      uniqueRepository: new Set(contributions.map((c) => c.repository.fullName)).size,
+      uniqueRepository: repos.size,
       contributions,
     };
 
     return Response.json(responseData, {
       headers: {
-        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': `public, s-maxage=${ONE_HOUR}, stale-while-revalidate=86400`,
       },
     });
   } catch (error) {
     console.error('Error al obtener contribuciones:', error);
-    return new Response('Error interno del servidor', { status: 500 });
+    return Response.json(EMPTY_RESPONSE, { status: 500 });
   }
 }
