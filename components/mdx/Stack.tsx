@@ -1,7 +1,8 @@
 import type { PropsWithChildren } from 'react';
 
 interface StackProps {
-  spacing: number;
+  /** Espacio en px. En MDX se pasa como texto (spacing='12') porque next-mdx-remote v6 bloquea las expresiones JS. */
+  spacing: number | string;
   direction?: 'horizontal' | 'vertical';
 }
 
@@ -16,7 +17,7 @@ export function Stack({
     <div
       className={`flex ${flexDirection} flex-wrap`}
       style={{
-        gap: spacing,
+        gap: Number(spacing),
       }}
     >
       {children}
