@@ -1,3 +1,4 @@
+import createMDX from '@next/mdx';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -17,7 +18,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = require('@next/mdx')({
+const withMDX = createMDX({
   options: {
     // Los plugins se pasan por nombre (string) para que las opciones sean serializables,
     // requisito de Turbopack (empaquetador por defecto desde Next 16)
