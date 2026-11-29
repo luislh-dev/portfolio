@@ -1,9 +1,11 @@
 import { BriefcaseBussiness, Calendar, Clock } from '@components/Icons';
 import { dataTools } from '@data/DataTools';
 import type { ToolId } from '@types';
+import { Fragment } from 'react';
 
 interface TimeLineContentProps {
-  duration: string;
+  /** Partes de la duración, por ejemplo ['1 año', '9 meses'] */
+  duration: string[];
   workModel: string;
   employmentType: string;
   responsibilities: string[];
@@ -25,7 +27,15 @@ export function TimeLineContent(props: Readonly<TimeLineContentProps>) {
             <Clock />
           </div>
           <span className="text-xs font-semibold">DURACIÓN</span>
-          <span className="font-bold">{duration}</span>
+          {/* Cada unidad va sin cortes; si no cabe en el ancho, salta de línea entre "año" y "meses" */}
+          <span className="text-balance text-center font-bold">
+            {duration.map((part, index) => (
+              <Fragment key={part}>
+                {index > 0 && ' '}
+                <span className="whitespace-nowrap">{part}</span>
+              </Fragment>
+            ))}
+          </span>
         </div>
         <div className="flex w-1/3 flex-col items-center gap-1">
           <div className="button button--soft">

@@ -1,5 +1,6 @@
 'use client';
 
+import { GITHUB_LINK, LINKEDIN_LINK } from '@config/SocialLinks';
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { Github, LinkedIn } from './Icons';
@@ -68,14 +69,14 @@ function NavBar() {
           <ul className="flex items-center">
             <li className="hidden sm:block">
               <NavIcon
-                href="https://linkedin.com/in/luislh-dev/"
+                href={LINKEDIN_LINK}
                 icon={<LinkedIn className="h-5 w-5" />}
                 title="Linkedin"
               />
             </li>
             <li className="hidden sm:block">
               <NavIcon
-                href="https://github.com/luislh-dev"
+                href={GITHUB_LINK}
                 icon={<Github className="h-5 w-5 dark:fill-white" />}
                 title="GitHub"
               />
