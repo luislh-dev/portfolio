@@ -73,7 +73,7 @@ function HeaderTitle() {
         >
           <span>un</span>{' '}
           <strong className="font-bold lowercase text-slate-700 dark:text-slate-300">
-            Desarrollador Full-Stack
+            Analista programador backend
           </strong>{' '}
           apasionado por crear soluciones{' '}
           <span className="block">eficientes e innovadoras, siempre dispuesto a enfrentar</span>
