@@ -53,5 +53,5 @@ function Items({ date, isLoading = false, children }: PropsWithChildren<ItemsPro
 }
 
 export default Items;
-export { Items };
 export type { ItemsProps };
+export { Items };

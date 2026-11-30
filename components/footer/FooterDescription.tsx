@@ -6,8 +6,8 @@ function FooterDescription() {
     <div className="max-w-[348px]">
       <div className="mb-3 text-[13px] text-slate-600 dark:text-slate-400">Sobre mi</div>
       <p className="mb-4 font-normal leading-relaxed">
-        Soy Luis Lopez, un <strong>analista programador backend</strong> apasionado por crear soluciones
-        eficientes e innovadoras
+        Soy Luis Lopez, un <strong>analista programador backend</strong> apasionado por crear
+        soluciones eficientes e innovadoras
       </p>
       <ul className="-ml-2 flex gap-1">
         <li>
