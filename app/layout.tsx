@@ -3,12 +3,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '@config/Site';
 import { getBaseUrl } from '@helpers/url';
 import WithNavigationFooter from '@layouts/WithNavigationFooter';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import '@styles/main.css';
 import { Analytics } from '@vercel/analytics/react';
 import clsx from 'clsx';
+import type { Metadata } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import Provider from 'providers';
-import '@styles/main.css';
-import type { Metadata } from 'next';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <body>
         <Provider>
           <div id="__root" className={clsx(jetbrainsMono.variable, plusJakartaSans.variable)}>
