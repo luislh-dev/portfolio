@@ -39,7 +39,7 @@ function NavBar() {
           'fixed inset-0 h-16',
           [
             isScrolling && [
-              'border-b border-divider-light bg-white/70 backdrop-blur',
+              'border-b border-divider-light bg-white/70 backdrop-blur-sm',
               'dark:border-divider-dark dark:bg-slate-900/80',
             ],
           ],
@@ -82,7 +82,7 @@ function NavBar() {
               />
             </li>
             <li className="hidden sm:block">
-              <div className="ml-2 mr-4 h-3 w-[1px] bg-slate-200 dark:bg-slate-700" />
+              <div className="ml-2 mr-4 h-3 w-px bg-slate-200 dark:bg-slate-700" />
             </li>
             <li className="mr-2">
               <NavIconQuickAccess />

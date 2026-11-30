@@ -15,7 +15,7 @@ export function Item({ children = null }: Readonly<PropsWithChildren>) {
       >
         <div
           className={clsx(
-            'absolute -ml-0.5 mt-2.5 h-4 w-4 rounded-full border-2 border-slate-700 bg-white z-[1]',
+            'absolute -ml-0.5 mt-2.5 h-4 w-4 rounded-full border-2 border-slate-700 bg-white z-1',
             'md:-ml-3 md:mt-2 md:h-5 md:w-5',
             'dark:border-slate-300 dark:bg-slate-900'
           )}

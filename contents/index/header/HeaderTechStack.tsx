@@ -53,7 +53,7 @@ function HeaderTechStack() {
           </div>
         </m.li>
         <m.li variants={animation}>
-          <div className="h-3 w-[1px] bg-slate-300 dark:bg-slate-700" />
+          <div className="h-3 w-px bg-slate-300 dark:bg-slate-700" />
         </m.li>
         <m.li variants={animation}>
           <div className="transition duration-200 hover:text-[#0055FF]">
@@ -66,7 +66,7 @@ function HeaderTechStack() {
           </div>
         </m.li>
         <m.li variants={animation}>
-          <div className="h-3 w-[1px] bg-slate-300 dark:bg-slate-700" />
+          <div className="h-3 w-px bg-slate-300 dark:bg-slate-700" />
         </m.li>
         <m.li variants={animation}>
           <div className="transition duration-200 hover:text-[#007ACC]">

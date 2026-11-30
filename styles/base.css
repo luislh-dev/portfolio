@@ -1,6 +1,22 @@
-@tailwind base;
-
 @layer base {
+  /*
+   * Compatibilidad con Tailwind v3:
+   * - v4 usa currentColor como color de borde por defecto; v3 usaba gray-200.
+   * - v4 ya no pone cursor: pointer en los botones.
+   */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
     @apply scroll-smooth;

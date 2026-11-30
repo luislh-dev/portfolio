@@ -72,31 +72,31 @@ function GitHubWireframe({
         </div>
       </div>
       <div className="mt-4 flex border-b border-divider-light dark:border-divider-dark">
-        <div className="-mb-[2px] flex h-12">
+        <div className="mb-[-2px] flex h-12">
           <div className="flex items-center gap-1 border-b-[3px] border-amber-400 px-6 dark:border-amber-900">
             <Skeleton />
             <Skeleton w={32} />
           </div>
         </div>
-        <div className="-mb-[2px] flex h-12">
+        <div className="mb-[-2px] flex h-12">
           <div className="flex items-center gap-1 border-b-[3px] border-transparent px-6">
             <Skeleton />
             <Skeleton w={40} />
           </div>
         </div>
-        <div className="-mb-[2px] flex h-12">
+        <div className="mb-[-2px] flex h-12">
           <div className="flex items-center gap-1 border-b-[3px] border-transparent px-6">
             <Skeleton />
             <Skeleton w={80} />
           </div>
         </div>
-        <div className="-mb-[2px] flex h-12">
+        <div className="mb-[-2px] flex h-12">
           <div className="flex items-center gap-1 border-b-[3px] border-transparent px-6">
             <Skeleton />
             <Skeleton w={48} />
           </div>
         </div>
-        <div className="-mb-[2px] flex h-12">
+        <div className="mb-[-2px] flex h-12">
           <div className="flex items-center gap-1 border-b-[3px] border-transparent px-6">
             <Skeleton />
             <Skeleton w={40} />
