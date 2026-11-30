@@ -3,12 +3,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '@config/Site';
 import { getBaseUrl } from '@helpers/url';
 import WithNavigationFooter from '@layouts/WithNavigationFooter';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Provider from '@providers';
 import '@styles/main.css';
 import { Analytics } from '@vercel/analytics/react';
 import clsx from 'clsx';
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
-import Provider from 'providers';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
