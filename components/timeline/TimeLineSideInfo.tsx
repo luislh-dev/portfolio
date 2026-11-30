@@ -13,7 +13,7 @@ interface TimeLineSideInfoProps {
   isReversed?: boolean;
 }
 
-export function TimeLineSideInfo(props: TimeLineSideInfoProps) {
+export function TimeLineSideInfo(props: Readonly<TimeLineSideInfoProps>) {
   const { src, website, alt, job, company, startDate, endDate, isReversed } = props;
 
   // Logo de la empresa o, si no hay imagen, su inicial
