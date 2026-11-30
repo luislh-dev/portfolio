@@ -25,19 +25,4 @@ export const urlType = (url: string) => {
   return 'external';
 };
 
-export const generateSlug = (text: string) => {
-  const emojiRegex = /[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\u{1F300}-\u{1FAFF}]/gu;
-
-  let processed = text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(emojiRegex, '')
-    .replace(/[\u0300-\u036f]/g, '');
-
-  processed = processed.replace(/[^a-z0-9\s]/g, '');
-  processed = processed.replace(/\s+/g, '-');
-  processed = processed.replace(/-{2,}/g, '-');
-  processed = processed.replace(/(^-)|(-$)/g, '');
-
-  return processed;
-};
+export const generateSlug = (text: string) => slug(text);
