@@ -11,7 +11,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "plugins": [
       {
@@ -21,7 +21,21 @@
     "typeRoots": ["./node_modules/@types", "./types", "mdx-env.d.ts"],
     "baseUrl": ".",
     "paths": {
-      "@*": ["./*"]
+      "@/*": ["./*"],
+      "@components/*": ["./components/*"],
+      "@config/*": ["./config/*"],
+      "@contents/*": ["./contents/*"],
+      "@contents-layouts/*": ["./contents-layouts/*"],
+      "@data/*": ["./data/*"],
+      "@helpers/*": ["./helpers/*"],
+      "@hooks/*": ["./hooks/*"],
+      "@layouts/*": ["./layouts/*"],
+      "@lib/*": ["./lib/*"],
+      "@markdown/*": ["./markdown/*"],
+      "@providers/*": ["./providers/*"],
+      "@styles/*": ["./styles/*"],
+      "@types": ["./types"],
+      "@utils/*": ["./utils/*"]
     }
   },
   "include": [
@@ -29,7 +43,8 @@
     "**/*.tsx",
     "next-env.d.ts",
     ".next/types/**/*.ts",
-    "app/contact/page.mdx"
+    "app/contact/page.mdx",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }
