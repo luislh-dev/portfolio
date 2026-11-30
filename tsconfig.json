@@ -19,7 +19,6 @@
       }
     ],
     "typeRoots": ["./node_modules/@types", "./types", "mdx-env.d.ts"],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
       "@components/*": ["./components/*"],
@@ -32,6 +31,7 @@
       "@layouts/*": ["./layouts/*"],
       "@lib/*": ["./lib/*"],
       "@markdown/*": ["./markdown/*"],
+      "@providers": ["./providers"],
       "@providers/*": ["./providers/*"],
       "@styles/*": ["./styles/*"],
       "@types": ["./types"],
