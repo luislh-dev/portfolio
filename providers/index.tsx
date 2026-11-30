@@ -1,6 +1,5 @@
 'use client';
 
-import { HeroUIProvider } from '@heroui/system';
 import type { PropsWithChildren } from 'react';
 import FocusModeProvider from './FocusModeProvider';
 import FramerMotionProvider from './FramerMotionProvider';
@@ -11,11 +10,9 @@ function Provider({ children }: Readonly<PropsWithChildren>) {
   return (
     <FramerMotionProvider>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-        <HeroUIProvider>
-          <FocusModeProvider>
-            <GlobalStateProvider>{children}</GlobalStateProvider>
-          </FocusModeProvider>
-        </HeroUIProvider>
+        <FocusModeProvider>
+          <GlobalStateProvider>{children}</GlobalStateProvider>
+        </FocusModeProvider>
       </ThemeProvider>
     </FramerMotionProvider>
   );

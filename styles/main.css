@@ -1,8 +1,183 @@
-@import 'base.css';
-@import 'components.css';
+@layer theme, base, components, utilities;
 
-@import 'mdx-contents.css';
+@import 'tailwindcss';
 
-@import 'mdx-components.css';
+/*
+ * HeroUI v3: solo lo necesario para Drawer y Popover.
+ * No se importa '@heroui/styles' completo porque su base.css cambia el color de borde
+ * de todos los elementos y añade estilos globales que alterarían el sitio.
+ */
+@import '@heroui/styles/base/overlay-motion.css' layer(base);
+@import '@heroui/styles/themes/shared/theme.css' layer(theme);
+@import '@heroui/styles/themes/default/variables.css' layer(theme);
+@import '@heroui/styles/components/drawer.css' layer(components);
+@import '@heroui/styles/components/popover.css' layer(components);
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
 
-@tailwind utilities;
+@import './base.css';
+@import './components.css';
+/* En v3 iban antes de las utilidades; en v4 el CSS sin capa ganaría a todas las capas */
+@import './mdx-contents.css' layer(components);
+@import './mdx-components.css' layer(components);
+
+/*
+ * Variables de @heroui/styles/base/base.css (no se importa entero, ver arriba) que necesitan
+ * Drawer y Popover para quedar por encima del resto de la página.
+ */
+@layer base {
+  :root {
+    --z-index-overlay: 100000;
+    --z-index-toast: calc(var(--z-index-overlay) + 1);
+  }
+}
+
+/*
+ * Modo oscuro por clase .dark en <html> (next-themes con attribute="class").
+ * ".dark &" equivale al ":is(.dark *)" de Tailwind v3 y, a diferencia de "&:is(...)",
+ * también funciona en pseudo-elementos (::before / ::after).
+ */
+@custom-variant dark (.dark &);
+
+/* Modo enfoque: aplica la variante cuando un ancestro tiene la clase .fm */
+@custom-variant fm (.fm &);
+
+/* Antes en tailwind.config.ts (theme.extend) */
+@theme {
+  --color-divider-light: #e2e8f0;
+  --color-divider-dark: #1e293b;
+
+  --animate-bounce-x: bounce-x 1s infinite;
+
+  @keyframes bounce-x {
+    0%,
+    100% {
+      transform: translateX(25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+
+    50% {
+      transform: translateX(0);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+}
+
+/*
+ * Interlineados de Tailwind v3 (en rem). En v4 son proporciones sin unidad, y los hijos con
+ * otro tamaño de letra (p. ej. text-[13px] dentro de text-sm) heredan una altura distinta.
+ */
+@theme {
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+}
+
+/* Paleta de Tailwind CSS v3 (hex) para las familias usadas: mantiene el aspecto original.
+   Tailwind v4 usa OKLCH, con colores algo más saturados. */
+@theme {
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0c4a6e;
+  --color-sky-950: #082f49;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+  --color-violet-50: #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-pink-700: #be185d;
+  --color-pink-800: #9d174d;
+  --color-pink-900: #831843;
+  --color-pink-950: #500724;
+}

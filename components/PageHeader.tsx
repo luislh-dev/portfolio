@@ -46,7 +46,7 @@ function PageHeader({
             <span
               className={clsx(
                 'mb-1 block text-lg font-extrabold capitalize leading-none text-blue-600',
-                'md:mb-0 md:text-2xl',
+                'md:mb-0 md:text-2xl md:leading-8',
                 'dark:text-blue-400'
               )}
             >

@@ -1,79 +1,83 @@
 .mdx-heading {
   @apply flex items-center gap-4 font-extrabold text-slate-700;
   @apply dark:text-slate-300;
+}
 
-  svg {
-    @apply h-5 w-5;
-  }
+.mdx-heading svg {
+  @apply h-5 w-5;
+}
 
-  span {
-    @apply relative;
+.mdx-heading span {
+  @apply relative;
+}
 
-    &::before {
-      @apply absolute inset-0 -inset-x-2 origin-left scale-x-0 bg-blue-300/20 content-[''];
-      @apply dark:bg-blue-400/40;
-    }
-  }
+.mdx-heading span::before {
+  @apply absolute inset-0 -inset-x-2 origin-left scale-x-0 bg-blue-300/20 content-[''];
+}
 
-  &:target {
-    @apply motion-reduce:text-blue-600;
-    @apply motion-reduce:dark:text-blue-400;
+.dark .mdx-heading span::before {
+  @apply bg-blue-400/40;
+}
 
-    span {
-      &::before {
-        animation: heading-target 900ms cubic-bezier(0, 0, 0.03, 0.9) 600ms;
+.mdx-heading:target {
+  @apply motion-reduce:text-blue-600;
+  @apply motion-reduce:dark:text-blue-400;
+}
 
-        @apply motion-reduce:animate-none;
-      }
-    }
-  }
+.mdx-heading:target span::before {
+  animation: heading-target 900ms cubic-bezier(0, 0, 0.03, 0.9) 600ms;
 
-  &:first-child {
-    @apply mt-0;
-  }
+  @apply motion-reduce:animate-none;
+}
 
-  &__anchor {
-    @apply hidden cursor-pointer items-center justify-center rounded-lg border border-divider-light bg-slate-100/50 opacity-0;
-    @apply lg:flex;
-    @apply dark:border-divider-dark dark:bg-slate-200/5;
-    @apply lg:focus:opacity-100;
-  }
+.mdx-heading:first-child {
+  @apply mt-0;
+}
 
-  &--h2 {
-    @apply mb-4 mt-6 scroll-mt-[86px] text-2xl;
-    @apply md:mb-5 md:mt-7 md:text-3xl lg:-ml-12;
+.mdx-heading__anchor {
+  @apply hidden cursor-pointer items-center justify-center rounded-lg border border-divider-light bg-slate-100/50 opacity-0;
+  @apply lg:flex;
+  @apply dark:border-divider-dark dark:bg-slate-200/5;
+  @apply lg:focus:opacity-100;
+}
 
-    .mdx-heading__anchor {
-      @apply h-8 w-8 text-current;
-    }
-  }
+.mdx-heading--h2 {
+  @apply mb-4 mt-6 scroll-mt-[86px] text-2xl;
+  @apply md:mb-5 md:mt-7 md:text-3xl lg:-ml-12;
+}
 
-  &--h3 {
-    @apply mb-4 mt-5 scroll-mt-[86px] text-[1.2rem];
-    @apply md:mb-5 md:mt-6 md:text-[1.35rem] lg:-ml-11;
+.mdx-heading--h2 .mdx-heading__anchor {
+  @apply h-8 w-8 text-current;
+}
 
-    .mdx-heading__anchor {
-      @apply h-7 w-7;
-    }
-  }
+.mdx-heading--h3 {
+  @apply mb-4 mt-5 scroll-mt-[86px] text-[1.2rem];
+  @apply md:mb-5 md:mt-6 md:text-[1.35rem] lg:-ml-11;
+}
+
+.mdx-heading--h3 .mdx-heading__anchor {
+  @apply h-7 w-7;
 }
 
 .mdx-hr {
   @apply flex h-auto items-center justify-center;
+}
 
-  &::after {
-    @apply h-[1px] w-full rounded-full bg-slate-200 content-[''];
-    @apply dark:bg-slate-800;
-  }
+.mdx-hr::after {
+  @apply h-[1px] w-full rounded-full bg-slate-200 content-[''];
+}
+
+.dark .mdx-hr::after {
+  @apply bg-slate-800;
 }
 
 .mdx-image-sensitive {
   @apply mx-auto my-4 max-w-fit;
   @apply md:my-6;
+}
 
-  .mdx-image {
-    @apply m-0;
-  }
+.mdx-image-sensitive .mdx-image {
+  @apply m-0;
 }
 
 .mdx-image {
@@ -83,7 +87,7 @@
 
 :root {
   --code-bg: var(--prism-color-background);
-  --code-window: theme(colors.slate.200);
+  --code-window: var(--color-slate-200);
 }
 
 .dark {
@@ -94,88 +98,85 @@
 .mdx-code {
   @apply relative mb-8 mt-4 overflow-hidden rounded-xl border border-divider-light bg-[var(--code-bg)] text-slate-400;
   @apply dark:border-divider-dark;
+}
 
-  pre {
-    @apply overflow-x-auto p-4 text-[14px] leading-relaxed;
+.mdx-code pre {
+  @apply overflow-x-auto p-4 text-[14px] leading-relaxed;
+}
 
-    code {
-      @apply font-normal;
-    }
-  }
+.mdx-code pre code {
+  @apply font-normal;
+}
 
-  .code-highlight {
-    @apply float-left min-w-full;
+.mdx-code .code-highlight {
+  @apply float-left min-w-full;
+}
 
-    .code-line {
-      @apply block;
+.mdx-code .code-highlight .code-line {
+  @apply block;
+}
 
-      &.highlight-line {
-        @apply -mx-4 bg-blue-500/5 px-4;
-      }
+.mdx-code .code-highlight .code-line.highlight-line {
+  @apply -mx-4 bg-blue-500/5 px-4;
+}
 
-      &.line-number {
-        @apply pl-10;
+.mdx-code .code-highlight .code-line.line-number {
+  @apply pl-10;
+}
 
-        &::before {
-          @apply absolute left-0 box-content inline-block w-4 bg-[var(--code-bg)] pl-4 pr-6 text-right content-[attr(line)];
-        }
+.mdx-code .code-highlight .code-line.line-number::before {
+  @apply absolute left-0 box-content inline-block w-4 bg-[var(--code-bg)] pl-4 pr-6 text-right content-[attr(line)];
+}
 
-        &.highlight-line {
-          @apply ml-0 bg-transparent;
+.mdx-code .code-highlight .code-line.line-number.highlight-line {
+  @apply ml-0 bg-transparent;
+}
 
-          &::before {
-            @apply border-r-4 border-blue-500/40 pr-5 text-[var(--prism-color-base-secondary)];
-            @apply dark:border-blue-600/40;
-          }
-        }
-      }
-    }
-  }
+.mdx-code .code-highlight .code-line.line-number.highlight-line::before {
+  @apply border-r-4 border-blue-500/40 pr-5 text-[var(--prism-color-base-secondary)];
+}
 
-  .language-bash {
-    .code-line {
-      &::before {
-        @apply mr-3 inline-block content-['$'];
-      }
-    }
-  }
+.dark .mdx-code .code-highlight .code-line.line-number.highlight-line::before {
+  @apply border-blue-600/40;
+}
 
-  &__content {
-    @apply bg-[var(--code-bg)];
+.mdx-code .language-bash .code-line::before {
+  @apply mr-3 inline-block content-['$'];
+}
 
-    &:hover {
-      .mdx-code__copy-button {
-        @apply pointer-events-auto opacity-100;
-      }
-    }
-  }
+.mdx-code__content {
+  @apply bg-[var(--code-bg)];
+}
 
-  &__copy-button {
-    @apply absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg border border-divider-light bg-white text-slate-600;
-    @apply dark:border-divider-dark dark:bg-slate-900 dark:text-slate-400;
+.mdx-code__content:hover .mdx-code__copy-button {
+  @apply pointer-events-auto opacity-100;
+}
 
-    svg {
-      @apply h-4 w-4;
-    }
+.mdx-code__copy-button {
+  @apply absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-lg border border-divider-light bg-white text-slate-600;
+  @apply dark:border-divider-dark dark:bg-slate-900 dark:text-slate-400;
+}
 
-    &-message {
-      @apply pointer-events-none absolute -left-16 -ml-2 w-16 translate-x-2 rounded-md bg-blue-600 px-2 py-1 text-xs font-bold text-blue-200 opacity-0 transition;
-      @apply dark:bg-blue-300 dark:text-blue-900;
+.mdx-code__copy-button svg {
+  @apply h-4 w-4;
+}
 
-      &-copied {
-        @apply translate-x-0 opacity-100;
-      }
-    }
-  }
+.mdx-code__copy-button-message {
+  @apply pointer-events-none absolute -left-16 -ml-2 w-16 translate-x-2 rounded-md bg-blue-600 px-2 py-1 text-xs font-bold text-blue-200 opacity-0 transition;
+  @apply dark:bg-blue-300 dark:text-blue-900;
+}
 
-  &__footer {
-    @apply flex items-center justify-end border-t border-t-[var(--code-window)] px-2 text-xs text-slate-600;
-    @apply dark:text-slate-400;
+.mdx-code__copy-button-message-copied {
+  @apply translate-x-0 opacity-100;
+}
 
-    &-item {
-      @apply flex h-7 items-center gap-1 px-2;
-    }
-  }
+.mdx-code__footer {
+  @apply flex items-center justify-end border-t border-t-[var(--code-window)] px-2 text-xs text-slate-600;
+  @apply dark:text-slate-400;
+}
+
+.mdx-code__footer-item {
+  @apply flex h-7 items-center gap-1 px-2;
 }
 /*
 .mdx-code-group {
@@ -296,156 +297,162 @@
 .mdx-code .inline-highlight,
 .mdx-inline-highlight {
   @apply mx-0.5 whitespace-nowrap rounded-md border border-blue-300 bg-blue-500/30 px-1.5 py-0.5 font-mono text-blue-300;
+}
 
-  &.blue {
-    @apply border-blue-300 bg-blue-500/30 text-blue-300;
-  }
+.mdx-code .inline-highlight.blue,
+.mdx-inline-highlight.blue {
+  @apply border-blue-300 bg-blue-500/30 text-blue-300;
+}
 
-  &.violet {
-    @apply border-violet-300 bg-violet-500/30 text-violet-300;
-  }
+.mdx-code .inline-highlight.violet,
+.mdx-inline-highlight.violet {
+  @apply border-violet-300 bg-violet-500/30 text-violet-300;
 }
 
 .mdx-code .inline-highlight,
 .mdx-inline-highlight {
   @apply bg-blue-500/10 text-blue-600;
   @apply dark:bg-blue-500/30 dark:text-blue-300;
+}
 
-  &.blue {
-    @apply bg-blue-500/10 text-blue-700;
-    @apply dark:text-blue-300;
-  }
+.mdx-code .inline-highlight.blue,
+.mdx-inline-highlight.blue {
+  @apply bg-blue-500/10 text-blue-700;
+  @apply dark:text-blue-300;
+}
 
-  &.violet {
-    @apply bg-violet-500/10 text-violet-700;
-    @apply dark:text-violet-300;
-  }
+.mdx-code .inline-highlight.violet,
+.mdx-inline-highlight.violet {
+  @apply bg-violet-500/10 text-violet-700;
+  @apply dark:text-violet-300;
 }
 
 /* styles/mdx-contents.css */
 @layer components {
   .mdx-contents {
     @apply w-full text-slate-600 dark:text-slate-400;
+  }
 
-    .mdx-table {
-      @apply my-6 w-full overflow-x-auto;
+  .mdx-contents .mdx-table {
+    @apply my-6 w-full overflow-x-auto;
+  }
 
-      table {
-        @apply w-full border-collapse border border-slate-200 dark:border-slate-700;
-      }
+  .mdx-contents .mdx-table table {
+    @apply w-full border-collapse border border-slate-200 dark:border-slate-700;
+  }
 
-      thead {
-        @apply bg-slate-50 dark:bg-slate-800;
-      }
+  .mdx-contents .mdx-table thead {
+    @apply bg-slate-50 dark:bg-slate-800;
+  }
 
-      th {
-        @apply border border-slate-200 px-4 py-2 text-left font-semibold dark:border-slate-700;
-      }
+  .mdx-contents .mdx-table th {
+    @apply border border-slate-200 px-4 py-2 text-left font-semibold dark:border-slate-700;
+  }
 
-      td {
-        @apply border border-slate-200 px-4 py-2 dark:border-slate-700;
-      }
+  .mdx-contents .mdx-table td {
+    @apply border border-slate-200 px-4 py-2 dark:border-slate-700;
+  }
 
-      tr {
-        @apply hover:bg-slate-50 dark:hover:bg-slate-800/50;
-      }
-    }
+  .mdx-contents .mdx-table tr {
+    @apply hover:bg-slate-50 dark:hover:bg-slate-800/50;
   }
 }
 
 .mdx-callout {
   @apply my-6 flex flex-col gap-2 rounded-xl bg-blue-400/10 p-4;
   @apply md:gap-4 md:p-6;
+}
 
-  blockquote {
-    @apply my-0;
+.mdx-callout blockquote {
+  @apply my-0;
+}
 
-    &::before {
-      @apply bg-blue-300;
-      @apply dark:bg-blue-400/30;
-    }
-  }
+.mdx-callout blockquote::before {
+  @apply bg-blue-300;
+}
 
-  &__header {
-    @apply flex items-center gap-2 text-lg font-bold text-blue-600;
-    @apply md:gap-3 md:text-xl;
-    @apply dark:text-blue-400;
+.dark .mdx-callout blockquote::before {
+  @apply bg-blue-400/30;
+}
 
-    svg {
-      @apply h-5 w-5;
-      @apply md:h-6 md:w-6;
-    }
-  }
+.mdx-callout__header {
+  @apply flex items-center gap-2 text-lg font-bold text-blue-600;
+  @apply md:gap-3 md:text-xl;
+  @apply dark:text-blue-400;
+}
 
-  &--info {
-    @apply bg-blue-400/10;
+.mdx-callout__header svg {
+  @apply h-5 w-5;
+  @apply md:h-6 md:w-6;
+}
 
-    .mdx-callout__header {
-      @apply text-blue-600;
-      @apply dark:text-blue-400;
-    }
+.mdx-callout--info {
+  @apply bg-blue-400/10;
+}
 
-    blockquote {
-      &::before {
-        @apply bg-blue-300;
-        @apply dark:bg-blue-400/30;
-      }
-    }
-  }
+.mdx-callout--info .mdx-callout__header {
+  @apply text-blue-600;
+  @apply dark:text-blue-400;
+}
 
-  &--warning {
-    @apply bg-amber-400/10;
+.mdx-callout--info blockquote::before {
+  @apply bg-blue-300;
+}
 
-    .mdx-callout__header {
-      @apply text-amber-700;
-      @apply dark:text-amber-400;
-    }
+.dark .mdx-callout--info blockquote::before {
+  @apply bg-blue-400/30;
+}
 
-    blockquote {
-      &::before {
-        @apply bg-amber-300;
-        @apply dark:bg-amber-400/30;
-      }
-    }
-  }
+.mdx-callout--warning {
+  @apply bg-amber-400/10;
+}
 
-  &--danger {
-    @apply bg-red-400/10;
+.mdx-callout--warning .mdx-callout__header {
+  @apply text-amber-700;
+  @apply dark:text-amber-400;
+}
 
-    .mdx-callout__header {
-      @apply text-red-700;
-      @apply dark:text-red-400;
-    }
+.mdx-callout--warning blockquote::before {
+  @apply bg-amber-300;
+}
 
-    blockquote {
-      &::before {
-        @apply bg-red-300;
-        @apply dark:bg-red-400/30;
-      }
-    }
-  }
+.dark .mdx-callout--warning blockquote::before {
+  @apply bg-amber-400/30;
+}
+
+.mdx-callout--danger {
+  @apply bg-red-400/10;
+}
+
+.mdx-callout--danger .mdx-callout__header {
+  @apply text-red-700;
+  @apply dark:text-red-400;
+}
+
+.mdx-callout--danger blockquote::before {
+  @apply bg-red-300;
+}
+
+.dark .mdx-callout--danger blockquote::before {
+  @apply bg-red-400/30;
 }
 
 .mdx-dnd {
   @apply mt-6;
-
-  .mdx-code {
-    @apply my-0;
-  }
 }
 
-.mdx-do {
-  .mdx-code {
-    @apply border-green-400/50;
-    @apply dark:border-green-900/50;
-  }
+.mdx-dnd .mdx-code {
+  @apply my-0;
 }
 
-.mdx-dont {
-  .mdx-code {
-    @apply border-red-400/50;
-    @apply dark:border-red-900/50;
-  }
+.mdx-do .mdx-code {
+  @apply border-green-400/50;
+  @apply dark:border-green-900/50;
+}
+
+.mdx-dont .mdx-code {
+  @apply border-red-400/50;
+  @apply dark:border-red-900/50;
 }
 
 @keyframes heading-target {
@@ -453,7 +460,7 @@
   44%,
   88.1%,
   100% {
-    @apply origin-left;
+    transform-origin: left;
   }
 
   0%,
@@ -464,7 +471,7 @@
 
   44.1%,
   88% {
-    @apply origin-right;
+    transform-origin: right;
   }
 
   33%,

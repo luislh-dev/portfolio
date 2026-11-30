@@ -3,7 +3,7 @@
 import ActionCenter from '@components/ActionCenter';
 import { X } from '@components/Icons';
 import TipShortcuts from '@components/TipShortcuts';
-import { Drawer, DrawerBody, DrawerContent } from '@heroui/drawer';
+import { Drawer } from '@heroui/react';
 import useGlobal from '@hooks/useGlobal';
 import clsx from 'clsx';
 import { m } from 'framer-motion';
@@ -16,26 +16,28 @@ const animation = {
 function QuickAccess() {
   const { isQuickAccessOpen, setIsQuickAccessOpen } = useGlobal();
 
+  // Se monta solo cuando está abierto (como antes), así el cierre es inmediato
   return isQuickAccessOpen ? (
-    <Drawer
-      isOpen={isQuickAccessOpen}
-      onClose={() => setIsQuickAccessOpen(false)}
-      aria-label="Quick Access"
-      size="full"
-      hideCloseButton
-    >
-      <DrawerContent>
-        {(onClose) => (
-          <>
+    <Drawer isOpen={isQuickAccessOpen} onOpenChange={setIsQuickAccessOpen}>
+      <Drawer.Backdrop variant="transparent">
+        <Drawer.Content placement="right">
+          {/* Panel a pantalla completa, con el mismo fondo que tenía en HeroUI v2 */}
+          <Drawer.Dialog
+            aria-label="Quick Access"
+            className={clsx(
+              'h-dvh w-full max-w-none rounded-none bg-white p-0 shadow-none sm:w-full',
+              'dark:bg-[#18181b]'
+            )}
+          >
             <m.div
               variants={animation}
               initial="hide"
               animate="show"
-              className={clsx('fixed inset-0 bg-slate-200/[.95]', 'dark:bg-slate-900/[.98]')}
+              className={clsx('fixed inset-0 bg-slate-200/95', 'dark:bg-slate-900/98')}
               aria-hidden={!isQuickAccessOpen}
             />
 
-            <DrawerBody>
+            <div className={clsx('flex flex-1 flex-col gap-3 overflow-y-auto px-6 py-2')}>
               <div
                 className={clsx(
                   'pointer-events-none absolute inset-x-4 top-8 flex justify-end',
@@ -51,7 +53,7 @@ function QuickAccess() {
                   )}
                   aria-label="Cerrar acceso rápido"
                   title="Cerrar acceso rápido"
-                  onClick={onClose}
+                  onClick={() => setIsQuickAccessOpen(false)}
                 >
                   <X className={clsx('h-5 w-5')} />
                 </button>
@@ -83,10 +85,10 @@ function QuickAccess() {
                   </m.div>
                 </div>
               </div>
-            </DrawerBody>
-          </>
-        )}
-      </DrawerContent>
+            </div>
+          </Drawer.Dialog>
+        </Drawer.Content>
+      </Drawer.Backdrop>
     </Drawer>
   ) : null;
 }

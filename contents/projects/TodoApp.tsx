@@ -42,7 +42,7 @@ function TodoAppProject() {
               </div>
             </div>
             <div className="w-full lg:w-auto">
-              <div className="-mt-[41px]">
+              <div className="mt-[-41px]">
                 <div className="h-[400px] w-full lg:h-[400px] lg:w-[600px]">
                   <AppWindow
                     type="browser"

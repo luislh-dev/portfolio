@@ -16,7 +16,7 @@ function HeaderImage() {
 
   return (
     <div className="relative h-[590px] w-[603px]">
-      <div className="absolute bottom-0 right-0 rotate-[14deg] overflow-hidden">
+      <div className="absolute bottom-0 right-0 rotate-14 overflow-hidden">
         <m.div
           animate={controlsHeaderImage}
           initial={{ clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)' }}
