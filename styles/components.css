@@ -204,8 +204,11 @@
  */
 @utility button--big {
   @apply h-12 rounded-xl px-6;
+}
 
-  &.button--underline::after {
+/* Combinación con button--underline (en la capa de utilidades, igual que button--big) */
+@layer utilities {
+  .button--big.button--underline::after {
     @apply bottom-2;
   }
 }
