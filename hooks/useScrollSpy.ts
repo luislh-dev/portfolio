@@ -15,7 +15,7 @@ export default function useScrollSpy(): {
 
     const observerCallback: IntersectionObserverCallback = (entries) => {
       const { target, isIntersecting } = entries[0];
-      const slug = target.getAttribute('data-ss') as string;
+      const slug = (target as HTMLElement).dataset.ss as string;
 
       setCurrentVisibles((prev) => ({
         ...prev,

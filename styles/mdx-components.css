@@ -29,10 +29,11 @@
   @apply motion-reduce:dark:text-blue-400;
 }
 
-.mdx-heading:target span::before {
-  animation: heading-target 900ms cubic-bezier(0, 0, 0.03, 0.9) 600ms;
-
-  @apply motion-reduce:animate-none;
+/* Solo se anima si el usuario no pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .mdx-heading:target span::before {
+    animation: heading-target 900ms cubic-bezier(0, 0, 0.03, 0.9) 600ms;
+  }
 }
 
 .mdx-heading:first-child {
@@ -331,27 +332,33 @@
   @apply dark:border-red-900/50;
 }
 
+/* Un bloque por porcentaje: mismas propiedades en los mismos puntos que antes */
 @keyframes heading-target {
   0%,
-  44%,
-  88.1%,
   100% {
+    transform: scaleX(0);
     transform-origin: left;
   }
 
-  0%,
-  100%,
-  88% {
-    transform: scaleX(0);
+  33% {
+    transform: scaleX(1);
   }
 
-  44.1%,
-  88% {
+  44% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  44.1% {
     transform-origin: right;
   }
 
-  33%,
-  44% {
-    transform: scaleX(1);
+  88% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  88.1% {
+    transform-origin: left;
   }
 }

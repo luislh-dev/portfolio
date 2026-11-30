@@ -4,7 +4,7 @@ import { Skeleton } from './Skeleton';
 function MedicalRecordWireframe() {
   return (
     <div
-      role="presentation"
+      aria-hidden="true"
       className="grid h-full w-full grid-cols-8 grid-rows-7 gap-4 bg-white p-4 text-sm text-slate-600 dark:bg-slate-900 dark:text-slate-400"
     >
       <div className="col-span-8 flex w-full items-center justify-between border-b border-divider-light pb-2 dark:border-divider-dark">

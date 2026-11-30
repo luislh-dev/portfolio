@@ -41,8 +41,9 @@ export function Skeleton({
   // Definir estilos base según el tamaño si no se pasan valores explícitos
   const defaultHeight = size === 'sm' ? 16 : 24; // Altura en píxeles
   const height = h || defaultHeight;
-  const borderRadius =
-    shape === 'circle' ? 'rounded-full' : size === 'sm' ? 'rounded-md' : 'rounded-lg'; // Radio de borde
+  // Radio de borde: círculo, o según el tamaño
+  const sizeRadius = size === 'sm' ? 'rounded-md' : 'rounded-lg';
+  const borderRadius = shape === 'circle' ? 'rounded-full' : sizeRadius;
 
   // Si es un círculo, el ancho y la altura deben ser iguales
   const finalWidth = shape === 'circle' ? height : w;
