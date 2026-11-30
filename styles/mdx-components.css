@@ -12,7 +12,12 @@
 }
 
 .mdx-heading span::before {
-  @apply absolute inset-0 -inset-x-2 origin-left scale-x-0 bg-blue-300/20 content-[''];
+  @apply absolute inset-0 -inset-x-2 origin-left bg-blue-300/20 content-[''];
+  /*
+   * transform (no la utilidad scale-x-0): en Tailwind v4 scale-* usa la propiedad CSS "scale",
+   * que se multiplicaría con el transform de la animación heading-target y la línea no se vería.
+   */
+  transform: scaleX(0);
 }
 
 .dark .mdx-heading span::before {
