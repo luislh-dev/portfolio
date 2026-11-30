@@ -3,7 +3,7 @@ import svgToDataUri from 'mini-svg-data-uri';
 import type { Config } from 'tailwindcss';
 import { slate } from 'tailwindcss/colors';
 import { fontFamily as _fontFamily } from 'tailwindcss/defaultTheme';
-import { default as flattenColorPalette } from 'tailwindcss/lib/util/flattenColorPalette';
+import flattenColorPalette from 'tailwindcss/lib/util/flattenColorPalette';
 import type { PluginAPI } from 'tailwindcss/types/config';
 
 export default {
