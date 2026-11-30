@@ -7,7 +7,7 @@ interface GenericLandingWireframeProps {
 function GenericLandingWireframe({ name }: Readonly<GenericLandingWireframeProps>) {
   return (
     <div
-      role="presentation"
+      aria-hidden="true"
       className="flex h-full w-full flex-col gap-8 bg-white p-8 text-sm text-slate-600 dark:bg-slate-900 dark:text-slate-400"
     >
       {/* Header Section */}

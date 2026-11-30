@@ -39,10 +39,7 @@ function AppWindow({
   const isWithBrowserTabs = type === 'browser' && browserTabs;
 
   return (
-    <div
-      role="presentation"
-      className="flex h-full w-full select-none flex-col overflow-hidden rounded-xl border border-divider-light bg-white dark:border-divider-dark dark:bg-[#0c1222]"
-    >
+    <div className="flex h-full w-full select-none flex-col overflow-hidden rounded-xl border border-divider-light bg-white dark:border-divider-dark dark:bg-[#0c1222]">
       <div
         className={`relative box-border border-b border-divider-light dark:border-divider-dark ${
           isWithBrowserTabs ? 'h-20' : 'h-10'

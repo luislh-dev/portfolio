@@ -1,9 +1,9 @@
 import PageHeader from '@components/PageHeader';
-import type { TPageFrontMatter } from '@types';
+import type { TBaseFrontMatter } from '@types';
 import type { PropsWithChildren, ReactNode } from 'react';
 
 interface PageProps {
-  frontMatter: TPageFrontMatter;
+  frontMatter: TBaseFrontMatter;
   headerImage?: ReactNode;
 }
 

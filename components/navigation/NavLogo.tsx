@@ -7,7 +7,7 @@ interface NavLogoProps {
   title: string;
 }
 
-function NavLogo({ href, title }: NavLogoProps) {
+function NavLogo({ href, title }: Readonly<NavLogoProps>) {
   const pathname = usePathname();
   const isActive = pathname === href;
 

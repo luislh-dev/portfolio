@@ -5,7 +5,7 @@ interface LabelProps {
 }
 
 export function Label({ indicator = 0, children }: PropsWithChildren<LabelProps>) {
-  const porcentage = indicator > 100 ? 100 : indicator;
+  const porcentage = Math.min(indicator, 100);
 
   // si porcentage es 0, stringPorcentage es ''
   const stringPorcentage = porcentage ? `${porcentage}%` : '';

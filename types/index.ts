@@ -14,8 +14,6 @@ export type TBaseFrontMatter = {
   caption?: string;
 };
 
-export type TPageFrontMatter = TBaseFrontMatter;
-
 export type TProjectFrontMatter = TBaseFrontMatter & {
   githubUrl?: string;
   npmUrl?: string;

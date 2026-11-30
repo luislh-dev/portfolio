@@ -12,7 +12,7 @@ export function TimeLine() {
       <div className="space-y-20 pl-8 sm:pl-6 md:pl-8 lg:pl-0">
         {dataExperience.map((ex, index) => (
           <article
-            key={index.toString()}
+            key={`${ex.company.name}-${ex.startDate}`}
             className={`relative flex flex-col gap-8 lg:gap-24 ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
           >
             {/* Bloque Izquierda / Derecha */}

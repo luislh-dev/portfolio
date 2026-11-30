@@ -57,7 +57,7 @@ export function TimeLineContent(props: Readonly<TimeLineContentProps>) {
         <ul className="custom-list text-sm">
           {responsibilities.map((item, index) => (
             <li
-              key={index.toString()}
+              key={item}
               className={`relative bg-blue-600/8 p-2 text-slate-700 dark:text-gray-300 ${index === 0 ? 'rounded-t-lg' : ''} ${index === responsibilities.length - 1 ? 'rounded-b-3xl' : ''} `}
             >
               {item}
