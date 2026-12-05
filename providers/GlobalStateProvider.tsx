@@ -2,7 +2,7 @@
 
 import { createContext, useMemo, useState } from 'react';
 
-export interface GlobalContext {
+interface GlobalContext {
   isQuickAccessOpen: boolean;
   setIsQuickAccessOpen: (value: boolean) => void;
 }
