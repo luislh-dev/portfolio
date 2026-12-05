@@ -1,18 +1,14 @@
-'use client';
-
 import { formatDateISO, formatDateLong } from '@utils/formatDate';
 import clsx from 'clsx';
 import type { PropsWithChildren, ReactElement } from 'react';
 import type { Item } from './Item';
-import { Skeleton } from './wireframes/Skeleton';
 
 interface ItemsProps {
   date: string;
-  isLoading?: boolean;
   children?: ReactElement<typeof Item> | ReactElement<typeof Item>[];
 }
 
-function Items({ date, isLoading = false, children }: PropsWithChildren<ItemsProps>) {
+function Items({ date, children }: PropsWithChildren<ItemsProps>) {
   return (
     <div className={clsx('flex flex-row gap-6', 'md:gap-12 lg:gap-24')}>
       <div className={clsx('hidden', 'md:block md:pb-24 md:w-32 lg:w-40')}>
@@ -24,21 +20,12 @@ function Items({ date, isLoading = false, children }: PropsWithChildren<ItemsPro
               'dark:text-slate-300'
             )}
           >
-            {isLoading ? (
-              <>
-                <Skeleton w={80} h={16} className="md:block lg:hidden" isLoading />
-                <Skeleton w={120} h={16} className="md:hidden lg:block" isLoading />
-              </>
-            ) : (
-              <>
-                <time className="md:block lg:hidden" dateTime={date}>
-                  {formatDateISO(date)}
-                </time>
-                <time className="md:hidden lg:block" dateTime={date}>
-                  {formatDateLong(date)}
-                </time>
-              </>
-            )}
+            <time className="md:block lg:hidden" dateTime={date}>
+              {formatDateISO(date)}
+            </time>
+            <time className="md:hidden lg:block" dateTime={date}>
+              {formatDateLong(date)}
+            </time>
           </div>
         </div>
       </div>

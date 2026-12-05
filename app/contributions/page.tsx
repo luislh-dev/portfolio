@@ -1,5 +1,7 @@
+import MyContributions from '@components/MyContributions';
+import PageLayout from '@contents-layouts/Page';
+import { getMyContributions } from '@lib/contributions';
 import type { Metadata } from 'next';
-import ContributionsContent from './ContributionsContent';
 
 export const metadata: Metadata = {
   title: 'Contribuciones',
@@ -8,7 +10,21 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contributions' },
 };
 
-// La página es de servidor para poder exportar metadata; el contenido interactivo está en ContributionsContent
-export default function Page() {
-  return <ContributionsContent />;
+// La página se genera en el servidor y se regenera en segundo plano cada hora (ISR)
+export const revalidate = 3600;
+
+export default async function Page() {
+  const data = await getMyContributions();
+
+  return (
+    <PageLayout
+      frontMatter={{
+        title: 'Contribuciones',
+        description:
+          'Mis contribuciones a proyectos de código abierto y mis participaciones en comunidades de desarrollo de software.',
+      }}
+    >
+      <MyContributions data={data} />
+    </PageLayout>
+  );
 }

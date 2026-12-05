@@ -9,6 +9,9 @@ type Params = Promise<{ slug: string }>;
 // Solo existen los proyectos generados en build; cualquier otro slug devuelve 404.
 export const dynamicParams = false;
 
+// Los contribuidores de GitHub se regeneran en segundo plano una vez al día (ISR)
+export const revalidate = 86400;
+
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const slugs = await getProjectSlugs();
   return slugs.map((slug) => ({ slug }));

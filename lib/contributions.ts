@@ -1,9 +1,11 @@
 import { IMPORTANT_REPOS } from '@/data/ImportantRepos';
 import { githubFetch } from '@/lib/github';
+import type { Contributor } from '@/types';
 import type { MyContribution, MyContributionResponse } from '@/types/contributions';
 import type { GitHubRepository, GitHubSearchIssuesResponse } from '@/types/github';
 
 const ONE_HOUR = 60 * 60;
+const ONE_DAY = 60 * 60 * 24;
 
 const EMPTY_RESPONSE: MyContributionResponse = {
   total: 0,
@@ -17,20 +19,23 @@ function getFullName(repositoryUrl: string): string {
   return `${ownerName}/${repoName}`;
 }
 
-export async function GET(): Promise<Response> {
+/**
+ * PRs mergeados del usuario en los repos importantes.
+ * Se ejecuta solo en el servidor: el token nunca llega al navegador.
+ * Si falta configuración o GitHub falla, devuelve una lista vacía.
+ */
+export async function getMyContributions(): Promise<MyContributionResponse> {
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
   const GITHUB_USERNAME = process.env.GITHUB_USERNAME;
 
   if (!GITHUB_TOKEN || !GITHUB_USERNAME) {
-    return new Response('Credenciales de GitHub no configuradas', { status: 500 });
+    console.warn('GITHUB_TOKEN o GITHUB_USERNAME no configurados: no se cargan contribuciones');
+    return EMPTY_RESPONSE;
   }
 
-  if (!IMPORTANT_REPOS.length) {
-    return Response.json(EMPTY_RESPONSE);
-  }
+  if (!IMPORTANT_REPOS.length) return EMPTY_RESPONSE;
 
   try {
-    // Buscar PRs mergeados del usuario en los repos importantes
     const repoQuery = IMPORTANT_REPOS.map((repo) => `repo:${repo}`).join(' ');
     const searchQuery = `author:${GITHUB_USERNAME} is:pull-request is:merged ${repoQuery}`;
 
@@ -42,14 +47,12 @@ export async function GET(): Promise<Response> {
 
     if (!response.ok) {
       console.warn(`Error en búsqueda de PRs: ${response.status}`);
-      return Response.json(EMPTY_RESPONSE);
+      return EMPTY_RESPONSE;
     }
 
     const data: GitHubSearchIssuesResponse = await response.json();
 
-    if (!data.items?.length) {
-      return Response.json(EMPTY_RESPONSE);
-    }
+    if (!data.items?.length) return EMPTY_RESPONSE;
 
     // Pedir cada repositorio una sola vez, aunque tenga varios PRs
     const uniqueFullNames = [...new Set(data.items.map((pr) => getFullName(pr.repository_url)))];
@@ -88,19 +91,35 @@ export async function GET(): Promise<Response> {
       };
     });
 
-    const responseData: MyContributionResponse = {
+    return {
       total: contributions.length,
       uniqueRepository: repos.size,
       contributions,
     };
-
-    return Response.json(responseData, {
-      headers: {
-        'Cache-Control': `public, s-maxage=${ONE_HOUR}, stale-while-revalidate=86400`,
-      },
-    });
   } catch (error) {
     console.error('Error al obtener contribuciones:', error);
-    return Response.json(EMPTY_RESPONSE, { status: 500 });
+    return EMPTY_RESPONSE;
+  }
+}
+
+/** Contribuidores de un repositorio. Si GitHub falla, devuelve una lista vacía. */
+export async function getContributors(owner: string, repo: string): Promise<Contributor[]> {
+  try {
+    const response = await githubFetch(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contributors`,
+      process.env.GITHUB_TOKEN,
+      ONE_DAY
+    );
+
+    if (!response.ok) {
+      console.warn(`Error al obtener contribuidores de ${owner}/${repo}: ${response.status}`);
+      return [];
+    }
+
+    const data: unknown = await response.json();
+    return Array.isArray(data) ? (data as Contributor[]) : [];
+  } catch (error) {
+    console.error(`Error al obtener contribuidores de ${owner}/${repo}:`, error);
+    return [];
   }
 }
