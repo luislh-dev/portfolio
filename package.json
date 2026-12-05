@@ -52,7 +52,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@next/bundle-analyzer": "16.4.6",
     "@types/node": "20.19.9",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
