@@ -1,5 +1,6 @@
+import { PersonJsonLd } from '@components/seo/PersonJsonLd';
 import { GA_ID } from '@config/Google';
-import { SITE_DESCRIPTION, SITE_TITLE } from '@config/Site';
+import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@config/Site';
 import { getBaseUrl } from '@helpers/url';
 import WithNavigationFooter from '@layouts/WithNavigationFooter';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -22,13 +23,18 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
-  title: SITE_TITLE,
+  // Cada página define su título; la plantilla le añade el nombre completo
+  title: { default: SITE_TITLE, template: `%s · ${AUTHOR_NAME}` },
   description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+  creator: AUTHOR_NAME,
   openGraph: {
     type: 'website',
-    siteName: SITE_TITLE,
-    locale: 'es',
+    siteName: SITE_NAME,
+    locale: 'es_PE',
     title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: `${getBaseUrl()}/images/og-image.png`,
@@ -38,6 +44,13 @@ export const metadata: Metadata = {
         type: 'image/png',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    creator: '@luislhdev',
+    images: [`${getBaseUrl()}/images/og-image.png`],
   },
 };
 
@@ -50,6 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <WithNavigationFooter>{children}</WithNavigationFooter>
           </div>
         </Provider>
+        <PersonJsonLd />
         <GoogleAnalytics gaId={GA_ID} />
         <Analytics />
       </body>
