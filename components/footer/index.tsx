@@ -1,4 +1,3 @@
-import dayjs from '@utils/dayjs';
 import FooterDescription from './FooterDescription';
 import FooterGroup from './FooterGroup';
 import LastUpdate from './LastUpdate';
@@ -58,7 +57,7 @@ function Footer() {
           </div>
         </div>
         <div className="flex justify-between border-t border-divider-light py-6 text-xs dark:border-divider-dark">
-          <div>&copy; {dayjs().format('YYYY')}, Luis Lopez</div>
+          <div>&copy; {new Date().getFullYear()}, Luis Lopez</div>
           <div className="text-slate-500 dark:text-slate-400">
             <LastUpdate />
           </div>
