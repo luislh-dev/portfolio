@@ -56,7 +56,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    // data-scroll-behavior: Next 16 desactiva el scroll suave de base.css solo al cambiar de página
+    <html lang="es" suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
         <Provider>
           <div id="__root" className={clsx(jetbrainsMono.variable, plusJakartaSans.variable)}>
