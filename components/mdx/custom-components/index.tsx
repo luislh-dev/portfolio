@@ -1,5 +1,3 @@
-'use client';
-
 import type { MDXComponents } from 'mdx/types';
 import Contributors from '../Contributors';
 import Image from '../Image';
