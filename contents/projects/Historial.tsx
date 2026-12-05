@@ -49,7 +49,7 @@ acceder a sus registros clínicos, incluyendo imágenes y documentos médicos."
                   browserTabs={[
                     {
                       icon: <Globe className="h-4 w-4" />,
-                      title: 'https://historial.luislh.dev',
+                      title: 'record-plus-front.vercel.app',
                       isActive: currentTab === 'demo',
                       onClick: () => setCurrentTab('demo'),
                     },
