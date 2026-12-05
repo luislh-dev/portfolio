@@ -49,7 +49,7 @@ function TodoAppProject() {
                     browserTabs={[
                       {
                         icon: <Globe className="h-4 w-4" />,
-                        title: 'https://todo-app.luislh.dev',
+                        title: 'todoapp.luislh.dev',
                         isActive: currentTab === 'landing',
                         onClick: () => setCurrentTab('landing'),
                       },
