@@ -1,10 +1,4 @@
-/** Convierte 'YYYY-MM-DD' (o 'now') en una fecha local, evitando el desfase de zona horaria de new Date('YYYY-MM-DD'). */
-function parseLocalDate(dateStr: string): Date {
-  if (dateStr.toLowerCase() === 'now') return new Date();
-
-  const [year, month, day] = dateStr.split('-').map(Number);
-  return new Date(year, month - 1, day);
-}
+import { parseLocalDate } from './parseLocalDate';
 
 /**
  * Calcula la duración entre dos fechas y la devuelve por partes,

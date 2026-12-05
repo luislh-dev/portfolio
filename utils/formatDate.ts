@@ -1,7 +1,9 @@
+import { parseLocalDate } from './parseLocalDate';
+
 export function formatDate(dateStr: string): string {
   if (dateStr.toLowerCase() === 'now') return 'Actualidad';
 
-  const date = new Date(dateStr);
+  const date = parseLocalDate(dateStr);
   const formatter = new Intl.DateTimeFormat('es-ES', {
     month: 'short',
     year: 'numeric',
@@ -13,7 +15,7 @@ export function formatDate(dateStr: string): string {
 export function formatDateLong(dateStr: string): string {
   if (dateStr.toLowerCase() === 'now') return 'Actualidad';
 
-  const date = new Date(dateStr);
+  const date = parseLocalDate(dateStr);
   const formatter = new Intl.DateTimeFormat('es-ES', {
     month: 'long',
     day: 'numeric',
