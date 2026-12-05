@@ -1,7 +1,7 @@
 const GITHUB_API_URL = 'https://api.github.com';
 
 /** Cabeceras comunes para la API de GitHub. */
-export function githubHeaders(token: string): HeadersInit {
+function githubHeaders(token: string): HeadersInit {
   return {
     Accept: 'application/vnd.github+json',
     Authorization: `Bearer ${token}`,

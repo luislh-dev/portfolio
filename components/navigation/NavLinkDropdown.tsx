@@ -1,6 +1,8 @@
 import { ChevronRightIcon } from '@components/Icons';
 import { Popover } from '@heroui/react';
 import clsx from 'clsx';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { Button } from 'react-aria-components';
 import NavLink from './NavLink';
 
@@ -15,8 +17,19 @@ interface NavLinkDropdownProps {
 }
 
 export function NavLinkDropdown({ title, items }: Readonly<NavLinkDropdownProps>) {
+  // Estado controlado: el popover debe cerrarse al navegar. Next no vuelve a montar la barra
+  // de navegación al cambiar de página, así que seguiría abierto y, con él, el bloqueo de
+  // scroll que aplica React Aria (overflow: hidden en <html>).
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: se cierra cada vez que cambia la ruta
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
   return (
-    <Popover>
+    <Popover isOpen={isOpen} onOpenChange={setIsOpen}>
       {/* Button de React Aria: HeroUI v3 lo usa como disparador del popover */}
       {/* aria-expanded: atenuado y escala al abrir, como el disparador de HeroUI v2 */}
       <Button className="nav-link nav-link--label z-10 subpixel-antialiased aria-expanded:scale-[0.97] aria-expanded:opacity-70">
@@ -37,7 +50,7 @@ export function NavLinkDropdown({ title, items }: Readonly<NavLinkDropdownProps>
           <ul>
             {items.map((item) => (
               <li key={item.href}>
-                <NavLink href={item.href} title={item.title} />
+                <NavLink href={item.href} title={item.title} onClick={() => setIsOpen(false)} />
               </li>
             ))}
           </ul>

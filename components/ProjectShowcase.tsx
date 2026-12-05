@@ -6,31 +6,61 @@ import SectionContent from '@components/SectionContent';
 import SectionTitle from '@components/SectionTitle';
 import AppWindow from '@components/wireframes/AppWindow';
 import GitHubWireframe from '@components/wireframes/GitHub';
-import MedicalRecordWireframe from '@components/wireframes/MedicalRecordWireframe';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
-function HistorialProject() {
-  const [currentTab, setCurrentTab] = useState<'demo' | 'github'>('demo');
+type Tab = 'site' | 'github';
+
+export interface ProjectShowcaseProps {
+  title: string;
+  caption: string;
+  description: string;
+  /** Enlace a la página del proyecto */
+  href: string;
+  /** Primera pestaña: demo o landing page del proyecto */
+  site: {
+    title: string;
+    description: string;
+    /** Dominio que se muestra en la pestaña del navegador simulado */
+    url: string;
+    preview: ReactNode;
+  };
+  github: {
+    /** Texto de la pestaña del navegador simulado */
+    tabTitle: string;
+    repository: string;
+    description: string;
+  };
+}
+
+/** Tarjeta de proyecto destacado: botones de sección y navegador simulado con dos pestañas */
+export function ProjectShowcase({
+  title,
+  caption,
+  description,
+  href,
+  site,
+  github,
+}: Readonly<ProjectShowcaseProps>) {
+  const [currentTab, setCurrentTab] = useState<Tab>('site');
 
   return (
     <>
       <SectionTitle
-        title="Historial"
-        caption="historial-plus"
-        description="Sistema web para la gestión de historiales médicos, diseñado para permitir a los pacientes
-acceder a sus registros clínicos, incluyendo imágenes y documentos médicos."
-        button={{ title: 'Ver proyecto', href: '/projects/historial' }}
+        title={title}
+        caption={caption}
+        description={description}
+        button={{ title: 'Ver proyecto', href }}
       />
       <SectionContent>
         <div className="flex lg:gap-12">
           <div className="hidden flex-1 flex-col gap-3 pt-8 lg:flex">
             <div className="flex flex-col gap-3">
               <SectionButton
-                title="Live Demo"
+                title={site.title}
                 icon={<Globe className="my-2 h-16 w-16" />}
-                description="Puedes probar el sistema en vivo y ver cómo funciona."
-                active={currentTab === 'demo'}
-                onClick={() => setCurrentTab('demo')}
+                description={site.description}
+                active={currentTab === 'site'}
+                onClick={() => setCurrentTab('site')}
               />
               <SectionButton
                 title="Disponible en GitHub"
@@ -49,25 +79,25 @@ acceder a sus registros clínicos, incluyendo imágenes y documentos médicos."
                   browserTabs={[
                     {
                       icon: <Globe className="h-4 w-4" />,
-                      title: 'https://historial.luislh.dev',
-                      isActive: currentTab === 'demo',
-                      onClick: () => setCurrentTab('demo'),
+                      title: site.url,
+                      isActive: currentTab === 'site',
+                      onClick: () => setCurrentTab('site'),
                     },
                     {
                       icon: <Github className="h-4 w-4" />,
-                      title: 'luislh-dev/HistorialPlus',
+                      title: github.tabTitle,
                       isActive: currentTab === 'github',
                       onClick: () => setCurrentTab('github'),
                     },
                   ]}
                 >
-                  {currentTab === 'demo' && <MedicalRecordWireframe />}
+                  {currentTab === 'site' && site.preview}
                   {currentTab === 'github' && (
                     <GitHubWireframe
                       author="luislh-dev"
                       license="MIT"
-                      repository="HistorialPlus"
-                      description="Sistema web para la gestión de historiales médicos, diseñado para permitir a los pacientes acceder a sus registros clínicos, incluyendo imágenes y documentos médicos."
+                      repository={github.repository}
+                      description={github.description}
                     />
                   )}
                 </AppWindow>
@@ -79,5 +109,3 @@ acceder a sus registros clínicos, incluyendo imágenes y documentos médicos."
     </>
   );
 }
-
-export default HistorialProject;

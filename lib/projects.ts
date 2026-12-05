@@ -1,7 +1,7 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 
-export const PROJECTS_DIR = path.join(process.cwd(), 'markdown/projects');
+const PROJECTS_DIR = path.join(process.cwd(), 'markdown/projects');
 
 /** Devuelve los slugs de los proyectos (nombre de cada archivo .mdx en markdown/projects). */
 export async function getProjectSlugs(): Promise<string[]> {

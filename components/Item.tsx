@@ -32,5 +32,3 @@ export function Item({ children = null }: Readonly<PropsWithChildren>) {
     </article>
   );
 }
-
-export default Item;

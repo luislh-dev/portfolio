@@ -1,4 +1,4 @@
-export interface ContributionOwner {
+interface ContributionOwner {
   login: string;
   avatarUrl: string;
   profileUrl: string;
