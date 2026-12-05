@@ -1,64 +1,34 @@
-'use client';
-
-import { Skeleton } from '@components/wireframes/Skeleton';
-import type { Contributor } from '@types';
+import { getContributors } from '@lib/contributions';
 import Image from 'next/image';
-import { type ReactNode, useEffect, useState } from 'react';
 
 interface ContribuitorProps {
   owner: string;
   repo: string;
 }
 
-export default function Contributors({ owner, repo }: Readonly<ContribuitorProps>) {
-  const [contributors, setContributors] = useState<Contributor[]>([]);
-  const [loading, setLoading] = useState(true);
+/** Se renderiza en el servidor al generar la página del proyecto. */
+export default async function Contributors({ owner, repo }: Readonly<ContribuitorProps>) {
+  const contributors = await getContributors(owner, repo);
 
-  useEffect(() => {
-    if (!owner || !repo) return;
-
-    setLoading(true);
-
-    const params = new URLSearchParams({ owner, repo });
-
-    fetch(`/api/contributors?${params}`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Respuesta ${res.status}`);
-        return res.json() as Promise<Contributor[]>;
-      })
-      .then((data) => {
-        if (Array.isArray(data)) setContributors(data);
-      })
-      .catch((error) => {
-        console.error('Error al obtener contribuidores', error);
-      })
-      .finally(() => setLoading(false));
-  }, [owner, repo]);
-
-  let content: ReactNode;
-
-  if (loading) {
-    content = Array.from({ length: 2 }, (_, index) => (
-      // biome-ignore lint/suspicious/noArrayIndexKey: lista estática de placeholders
-      <Skeleton key={index} shape="circle" w={48} h={48} isLoading={loading} />
-    ));
-  } else if (contributors.length > 0) {
-    content = contributors.map((contributor) => (
-      <div key={contributor.id} className="flex">
-        <a href={contributor.html_url} target="_blank" rel="noopener noreferrer">
-          <Image
-            src={contributor.avatar_url}
-            alt={contributor.login}
-            className="rounded-full"
-            width={48}
-            height={48}
-          />
-        </a>
-      </div>
-    ));
-  } else {
-    content = <p className="text-gray-500">No hay contribuidores disponibles.</p>;
-  }
-
-  return <div className="flex gap-4">{content}</div>;
+  return (
+    <div className="flex gap-4">
+      {contributors.length > 0 ? (
+        contributors.map((contributor) => (
+          <div key={contributor.id} className="flex">
+            <a href={contributor.html_url} target="_blank" rel="noopener noreferrer">
+              <Image
+                src={contributor.avatar_url}
+                alt={contributor.login}
+                className="rounded-full"
+                width={48}
+                height={48}
+              />
+            </a>
+          </div>
+        ))
+      ) : (
+        <p className="text-gray-500">No hay contribuidores disponibles.</p>
+      )}
+    </div>
+  );
 }
