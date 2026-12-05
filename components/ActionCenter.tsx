@@ -1,8 +1,8 @@
 import { Dark, Eye, EyeSlash, Light } from '@components/Icons';
 import useFocusMode from '@hooks/useFocusMode';
+import useTheme from '@hooks/useTheme';
 import clsx from 'clsx';
 import { m } from 'framer-motion';
-import { useTheme } from 'next-themes';
 
 import type { PropsWithChildren, ReactElement } from 'react';
 
@@ -48,12 +48,9 @@ function ActionCenterButton({
 }
 
 function ActionCenter() {
-  const { theme, setTheme } = useTheme();
+  // Hook propio: lee el tema que se ve (resolvedTheme) y comparte toggleTheme con el atajo D
+  const { theme, toggleTheme } = useTheme();
   const { focusMode, setFocusMode } = useFocusMode();
-
-  const handleThemeChange = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
 
   return (
     <m.div
@@ -70,7 +67,7 @@ function ActionCenter() {
           <ActionCenterButton
             active={theme === 'dark'}
             title={theme === 'dark' ? 'Dark Mode: On' : 'Dark Mode: Off'}
-            onClick={handleThemeChange}
+            onClick={toggleTheme}
             icon={
               <m.div
                 animate={theme === 'dark' ? { rotate: [90, 0] } : { rotate: [90.01, 0] }}
