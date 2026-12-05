@@ -30,6 +30,7 @@ export async function generateMetadata(props: Readonly<{ params: Params }>): Pro
   return {
     title: frontmatter.title,
     description: frontmatter.description,
+    alternates: { canonical: `/projects/${slug}` },
   };
 }
 

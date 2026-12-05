@@ -56,7 +56,8 @@ function HeaderTitle() {
           />
         </m.div>
       </m.div>
-      <span className="text-slate-700 dark:text-slate-300">
+      {/* El h1 incluye el nombre y el rol: es el texto principal que leen los buscadores */}
+      <h1 className="text-slate-700 dark:text-slate-300">
         <m.span
           className="mb-4 block text-[2.5rem] font-[1000] leading-none md:mb-6 md:text-7xl"
           initial={animation.hide}
@@ -65,7 +66,7 @@ function HeaderTitle() {
         >
           Soy <strong className="text-blue-600 dark:text-blue-500">Luis</strong> Lopez,{' '}
         </m.span>
-        <m.h1
+        <m.span
           className="block text-base text-slate-600 dark:text-slate-400 md:text-xl"
           initial={animation.hide}
           animate={animation.show}
@@ -78,8 +79,8 @@ function HeaderTitle() {
           apasionado por crear soluciones{' '}
           <span className="block">eficientes e innovadoras, siempre dispuesto a enfrentar</span>
           <span className="block"> nuevos desafíos y superar mis límites.</span>
-        </m.h1>
-      </span>
+        </m.span>
+      </h1>
     </div>
   );
 }

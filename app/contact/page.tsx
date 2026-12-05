@@ -1,34 +1,14 @@
-'use client';
+import type { Metadata } from 'next';
+import ContactContent from './ContactContent';
 
-import components from '@components/mdx/custom-components';
-import PageHeader from '@components/PageHeader';
-import WithTableOfContents from '@layouts/WithTableOfContents';
-import Contact from '@markdown/contact.mdx';
-import type { TTableOfContentsItem } from '@types';
+export const metadata: Metadata = {
+  title: 'Contacto',
+  description:
+    'Contacta con Luis Lopez Huari (luislh): correo electrónico, LinkedIn, GitHub y redes sociales.',
+  alternates: { canonical: '/contact' },
+};
 
-const tableOfContents: TTableOfContentsItem[] = [
-  {
-    title: 'Contacto',
-    depth: 1,
-    slug: 'contacto',
-  },
-  {
-    title: 'Redes sociales',
-    depth: 1,
-    slug: 'redes-sociales',
-  },
-];
-
+// La página es de servidor para poder exportar metadata; el contenido interactivo está en ContactContent
 export default function Page() {
-  return (
-    <>
-      <PageHeader
-        title="Contacto"
-        description="Ponte en contacto conmigo en cualquier momento, a través de las redes sociales, correo electrónico o número de teléfono."
-      />
-      <WithTableOfContents tableOfContents={tableOfContents}>
-        <Contact components={components} />
-      </WithTableOfContents>
-    </>
-  );
+  return <ContactContent />;
 }
