@@ -3,12 +3,14 @@ import { generateSlug } from '@helpers/mdx';
 import type { TProjectFrontMatter } from '@types';
 import matter from 'gray-matter';
 import { toString as convertString } from 'mdast-util-to-string';
-import { serialize } from 'next-mdx-remote/serialize';
-import rehypeSlug from 'rehype-slug';
 import { remark } from 'remark';
 import { visit } from 'unist-util-visit';
 
-export async function loadMDXContent(fileRelativePath: string) {
+/**
+ * Lee el frontmatter y genera la tabla de contenidos de un archivo MDX.
+ * El contenido se compila con @next/mdx al importar el archivo (ver app/projects/[slug]/page.tsx).
+ */
+export async function loadMDXMetadata(fileRelativePath: string) {
   // Leer archivo MDX
   const fileContent = await readFile(fileRelativePath, 'utf8');
 
@@ -31,12 +33,5 @@ export async function loadMDXContent(fileRelativePath: string) {
   });
   tocProcessor.processSync(content);
 
-  // Serializar el contenido MDX
-  const mdxSource = await serialize(content, {
-    mdxOptions: {
-      rehypePlugins: [rehypeSlug],
-    },
-  });
-
-  return { mdxSource, tableOfContents, frontmatter };
+  return { tableOfContents, frontmatter };
 }

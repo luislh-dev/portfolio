@@ -1,6 +1,5 @@
-import ClientMDXRemote from '@components/ClientMDXRemote';
 import ProjectLayout from '@contents-layouts/project';
-import { loadMDXContent } from '@lib/load-mdx-content';
+import { loadMDXMetadata } from '@lib/load-mdx-content';
 import { getProjectFilePath, getProjectSlugs } from '@lib/projects';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -20,7 +19,7 @@ async function loadProject(slug: string) {
   const slugs = await getProjectSlugs();
   if (!slugs.includes(slug)) notFound();
 
-  return loadMDXContent(getProjectFilePath(slug));
+  return loadMDXMetadata(getProjectFilePath(slug));
 }
 
 export async function generateMetadata(props: Readonly<{ params: Params }>): Promise<Metadata> {
@@ -36,11 +35,13 @@ export async function generateMetadata(props: Readonly<{ params: Params }>): Pro
 
 export default async function ProjectPage(props: Readonly<{ params: Params }>) {
   const { slug } = await props.params;
-  const { mdxSource, tableOfContents, frontmatter } = await loadProject(slug);
+  const { tableOfContents, frontmatter } = await loadProject(slug);
+  // @next/mdx compila el MDX en el build; se muestra como componente de servidor
+  const { default: ProjectContent } = await import(`../../../markdown/projects/${slug}.mdx`);
 
   return (
     <ProjectLayout frontMatter={frontmatter} tableOfContents={tableOfContents}>
-      <ClientMDXRemote mdxSource={mdxSource} />
+      <ProjectContent />
     </ProjectLayout>
   );
 }

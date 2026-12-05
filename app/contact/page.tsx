@@ -1,5 +1,8 @@
+import PageHeader from '@components/PageHeader';
+import WithTableOfContents from '@layouts/WithTableOfContents';
+import Contact from '@markdown/contact.mdx';
+import type { TTableOfContentsItem } from '@types';
 import type { Metadata } from 'next';
-import ContactContent from './ContactContent';
 
 export const metadata: Metadata = {
   title: 'Contacto',
@@ -8,7 +11,29 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
 };
 
-// La página es de servidor para poder exportar metadata; el contenido interactivo está en ContactContent
+const tableOfContents: TTableOfContentsItem[] = [
+  {
+    title: 'Contacto',
+    depth: 1,
+    slug: 'contacto',
+  },
+  {
+    title: 'Redes sociales',
+    depth: 1,
+    slug: 'redes-sociales',
+  },
+];
+
 export default function Page() {
-  return <ContactContent />;
+  return (
+    <>
+      <PageHeader
+        title="Contacto"
+        description="Ponte en contacto conmigo en cualquier momento, a través de las redes sociales, correo electrónico o número de teléfono."
+      />
+      <WithTableOfContents tableOfContents={tableOfContents}>
+        <Contact />
+      </WithTableOfContents>
+    </>
+  );
 }
