@@ -9,7 +9,8 @@ import { ThemeProvider } from './ThemeProvider';
 function Provider({ children }: Readonly<PropsWithChildren>) {
   return (
     <FramerMotionProvider>
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+      {/* Sin elección guardada, sigue el modo claro/oscuro del sistema operativo */}
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <FocusModeProvider>
           <GlobalStateProvider>{children}</GlobalStateProvider>
         </FocusModeProvider>
