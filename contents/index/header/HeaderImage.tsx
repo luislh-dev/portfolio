@@ -1,11 +1,32 @@
 'use client';
 
 import { m, useAnimationControls } from 'framer-motion';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { useEffect } from 'react';
+import { preload } from 'react-dom';
+
+/** La foto solo se muestra desde lg; en pantallas menores no se descarga. */
+const DESKTOP_MEDIA = '(min-width: 1024px)';
+
+/** Gif transparente de 1x1: evita que el <img> descargue la foto cuando no aplica el <source>. */
+const EMPTY_IMAGE =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 function HeaderImage() {
   const controlsHeaderImage = useAnimationControls();
+  const {
+    props: { alt, srcSet, src, ...imageProps },
+  } = getImageProps({
+    alt: 'Luis Lopez foto',
+    src: '/images/me.webp',
+    width: 500,
+    height: 538,
+    quality: 100,
+    loading: 'eager',
+  });
+
+  // Es la imagen LCP en escritorio: se precarga con prioridad alta, solo en escritorio
+  preload(src, { as: 'image', imageSrcSet: srcSet, fetchPriority: 'high', media: DESKTOP_MEDIA });
 
   useEffect(() => {
     controlsHeaderImage.start({
@@ -21,15 +42,16 @@ function HeaderImage() {
           animate={controlsHeaderImage}
           initial={{ clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)' }}
         >
-          <Image
-            alt="Luis Lopez foto"
-            src="/images/me.webp"
-            width={500}
-            height={538}
-            className="hidden dark:brightness-[.82] lg:block"
-            quality={100}
-            priority
-          />
+          <picture>
+            <source media={DESKTOP_MEDIA} srcSet={srcSet} />
+            <img
+              {...imageProps}
+              alt={alt}
+              src={EMPTY_IMAGE}
+              className="hidden dark:brightness-[.82] lg:block"
+              fetchPriority="high"
+            />
+          </picture>
         </m.div>
       </div>
     </div>
