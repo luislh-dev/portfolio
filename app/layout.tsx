@@ -1,9 +1,7 @@
 import { PersonJsonLd } from '@components/seo/PersonJsonLd';
-import { GA_ID } from '@config/Google';
 import { AUTHOR_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@config/Site';
 import { getBaseUrl } from '@helpers/url';
 import WithNavigationFooter from '@layouts/WithNavigationFooter';
-import { GoogleAnalytics } from '@next/third-parties/google';
 import Provider from '@providers';
 import '@styles/main.css';
 import { Analytics } from '@vercel/analytics/react';
@@ -65,7 +63,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </Provider>
         <PersonJsonLd />
-        <GoogleAnalytics gaId={GA_ID} />
         <Analytics />
       </body>
     </html>
