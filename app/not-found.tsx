@@ -3,10 +3,11 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Page Not Found', robots: 'noindex' };
 
+// Se renderiza solo con el layout raíz (sin navegación ni footer)
 export default function NotFound() {
   return (
-    <div className="flex h-screen w-screen items-center justify-center">
+    <main>
       <Error404Contents />
-    </div>
+    </main>
   );
 }
