@@ -40,7 +40,7 @@ export default async function ProjectPage(props: Readonly<{ params: Params }>) {
   const { slug } = await props.params;
   const { tableOfContents, frontmatter } = await loadProject(slug);
   // @next/mdx compila el MDX en el build; se muestra como componente de servidor
-  const { default: ProjectContent } = await import(`../../../markdown/projects/${slug}.mdx`);
+  const { default: ProjectContent } = await import(`../../../../markdown/projects/${slug}.mdx`);
 
   return (
     <ProjectLayout frontMatter={frontmatter} tableOfContents={tableOfContents}>
